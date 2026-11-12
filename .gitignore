@@ -41,3 +41,7 @@ testem.log
 .DS_Store
 Thumbs.db
 tareas.txt
+
+# Firebase emulator logs
+firestore-debug.log
+*-debug.log
