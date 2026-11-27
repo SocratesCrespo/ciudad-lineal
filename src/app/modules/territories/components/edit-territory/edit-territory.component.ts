@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Territory } from '../../models/territories.interface';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
+import { normalizeMapUrl } from 'src/assets/vars/globals';
 
 @Component({
   selector: 'app-edit-territory',
@@ -37,7 +38,7 @@ export class EditTerritoryComponent implements OnInit, OnDestroy {
           this.editForm.patchValue({
             number: this.territory.number,
             type: this.territory !== undefined ? this.territory.type : '',
-            map: this.territory.map,
+            map: normalizeMapUrl( this.territory.map ),
             description: this.territory.description
           });
         }
