@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Subject, filter, forkJoin, from, mergeMap, of, takeUntil } from 'rxjs';
 import { Publisher } from 'src/app/modules/publishers/models/publisher.interface';
 import { PublishersService } from 'src/app/modules/publishers/services/publishers.service';
+import { image } from 'src/assets/vars/globals';
 import * as moment from 'moment';
 import 'moment/locale/es';
 
@@ -28,7 +29,9 @@ export class DetailComponent implements OnInit, OnDestroy {
   };
 
   public hasMovements: boolean = false;
-  
+
+  public imgSlug: string = image.slug;
+
   public destroyObs$: Subject<void> = new Subject;
 
   constructor( 
