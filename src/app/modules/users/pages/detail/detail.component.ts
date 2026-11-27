@@ -4,6 +4,7 @@ import { Subject, filter, forkJoin, from, mergeMap, of, takeUntil } from 'rxjs';
 import { Publisher } from 'src/app/modules/publishers/models/publisher.interface';
 import { PublishersService } from 'src/app/modules/publishers/services/publishers.service';
 import { image } from 'src/assets/vars/globals';
+import { ProgressiveList } from 'src/app/shared/utils/progressive-list';
 import * as moment from 'moment';
 import 'moment/locale/es';
 
@@ -29,6 +30,8 @@ export class DetailComponent implements OnInit, OnDestroy {
   };
 
   public hasMovements: boolean = false;
+  public pastMovements: Publisher['history'] = [];
+  public historyList: ProgressiveList = new ProgressiveList();
 
   public imgSlug: string = image.slug;
 
@@ -63,6 +66,9 @@ export class DetailComponent implements OnInit, OnDestroy {
       this.publisher = { id, ...publisher }
       const movements = this.publisher.history.filter( movement => movement.date_end !== '-' );
       if( movements.length > 0 ) this.hasMovements = true;
+      // Solo movimientos terminados, mas recientes primero
+      this.pastMovements = [ ...movements ].reverse();
+      this.historyList.reset();
     });
   }
 

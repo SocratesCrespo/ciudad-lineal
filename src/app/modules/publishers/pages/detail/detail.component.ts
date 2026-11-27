@@ -8,6 +8,7 @@ import { Territory } from 'src/app/modules/territories/models/territories.interf
 import { TerritoriesService } from 'src/app/modules/territories/services/territories.service';
 import { DatesService } from 'src/app/core/services/dates.service';
 import { Subject, filter, firstValueFrom, forkJoin, from, mergeMap, of, takeUntil } from 'rxjs';
+import { ProgressiveList } from 'src/app/shared/utils/progressive-list';
 import * as moment from 'moment';
 
 @Component({
@@ -20,6 +21,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   public finishModalClass: string = 'd-none';
   public deleteModalClass: string = 'd-none';
   public imgSlug: string = image.slug;
+  public historyList: ProgressiveList = new ProgressiveList();
   public showForm: boolean = false;
   public showList: boolean = false;
   public currentTerritory!: Territory;
@@ -77,7 +79,9 @@ export class DetailComponent implements OnInit, OnDestroy {
       }),
       takeUntil( this.destroyObs$ )
     ).subscribe( ({ id, publisher }) => {
-      this.publisher = { id, ...publisher }
+      // Mas recientes primero (se invierte una sola vez, no en la plantilla)
+      this.publisher = { id, ...publisher, history: [ ...( publisher.history ?? [] ) ].reverse() }
+      this.historyList.reset();
       this.assignForm.enable();
       this.assignForm.reset();
       this.showForm = false;

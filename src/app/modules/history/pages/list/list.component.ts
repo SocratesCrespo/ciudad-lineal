@@ -5,6 +5,7 @@ import { Observable, Subject, map, takeUntil } from 'rxjs';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as moment from 'moment';
 import { formatDate } from '@angular/common';
+import { ProgressiveList } from 'src/app/shared/utils/progressive-list';
 
 @Component({
   selector: 'app-list',
@@ -15,6 +16,7 @@ export class ListComponent implements OnInit, OnDestroy {
 
   public history: History[] = [];
   public initHistory: History[] = [];
+  public movementsList: ProgressiveList = new ProgressiveList();
   public destroyObs$: Subject<void> = new Subject();
   public filterForm: FormGroup = this.fb.group({
     month: [''],
@@ -53,6 +55,7 @@ export class ListComponent implements OnInit, OnDestroy {
   filterHistory(){
     const dateCompare = this.filterForm.value.month + '-' + this.filterForm.value.year;
     this.history = this.initHistory.filter( item => moment(item.last_date.toString(), 'YYYYMMDD').format('DD-MM-YYYY').includes( dateCompare ) );
+    this.movementsList.reset();
   }
 
 }

@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Territory } from '../../models/territories.interface';
 import { PublishersService } from 'src/app/modules/publishers/services/publishers.service';
 import { normalizeMapUrl } from 'src/assets/vars/globals';
+import { ProgressiveList } from 'src/app/shared/utils/progressive-list';
 import { Observable, Subject, filter, firstValueFrom, forkJoin, from, mergeMap, of, takeUntil } from 'rxjs';
 
 @Component({
@@ -17,6 +18,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   public deleteModalClass: string = 'd-none';
   public territory!: Territory;
   public lastDate!: string;
+  public historyList: ProgressiveList = new ProgressiveList();
   destroyObs$: Subject<void> = new Subject();
 
   constructor( private territoriesService: TerritoriesService,
@@ -45,6 +47,7 @@ export class DetailComponent implements OnInit, OnDestroy {
       takeUntil( this.destroyObs$ )
     ).subscribe( ({ id, territory }) => {
       this.territory = { id, ...territory, map: normalizeMapUrl( territory.map ) }
+      this.historyList.reset();
     })
   }
 

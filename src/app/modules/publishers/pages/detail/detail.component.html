@@ -37,13 +37,16 @@
                     <div class="card-body">
                         <h5 class="card-title">Historial</h5>
                         <div class="row py-1">
-                            <div *ngFor="let movement of publisher.history.reverse()" class="history-log col-12 my-1 p-3">
+                            <div *ngFor="let movement of publisher.history | slice:0:historyList.visible" class="history-log col-12 my-1 p-3">
                                 <p><strong>Teritorio: </strong>{{ movement.territory }}</p>
                                 <p><strong>Comenzado: </strong>{{ movement.date_init }} | <strong>Terminado: </strong> {{ movement.date_end }} </p>
                                 <p><strong>Detalle:</strong> {{ movement.date_end !== '-' ? 'Territorio terminado' : 'Territorio asignado' }} </p>
                             </div>
                             <div *ngIf="publisher!.history.length === 0" class="py-3">
                                 <p>El publicador no tiene historial</p>
+                            </div>
+                            <div *ngIf="historyList.hasMore(publisher.history.length)" class="col-12 text-center my-2">
+                                <button type="button" (click)="historyList.showMore()" class="btn btn-custom">Mostrar más</button>
                             </div>
                         </div>
                     </div>

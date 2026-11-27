@@ -49,12 +49,15 @@
                     <div class="card-inner py-3">
                         <h5 class="card-title">Historial</h5>
                         <div class="row py-1">
-                            <div *ngFor="let movement of territory!.history" class="history-log col-12 my-1 p-3">
+                            <div *ngFor="let movement of territory!.history | slice:0:historyList.visible" class="history-log col-12 my-1 p-3">
                                 <p><strong>Publicador: </strong> {{ movement.publisher }} </p>
                                 <p><strong>Comenzado: </strong> {{ movement.date_init }} | <strong>Terminado: </strong>{{ movement.date_end }}</p>
                             </div>
                             <div *ngIf="territory!.history.length === 0" class="history-log col-12 my-1 p-3">
                                 <p>No hay movimientos</p>
+                            </div>
+                            <div *ngIf="historyList.hasMore(territory!.history.length)" class="col-12 text-center my-2">
+                                <button type="button" (click)="historyList.showMore()" class="btn btn-custom">Mostrar más</button>
                             </div>
                         </div>
                     </div>
